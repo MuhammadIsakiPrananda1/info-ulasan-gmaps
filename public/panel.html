@@ -136,30 +136,30 @@
 
     <!-- 1. LOGIN VIEW (ID Kartu + PIN) -->
     <section id="viewLogin" class="max-w-md mx-auto my-8 sm:my-16">
-      <div class="bg-white dark:bg-[#1a1a1a] rounded-[24px] border border-[#e8e6dc] dark:border-[#2e2e2e] shadow-xl shadow-neutral-900/5 dark:shadow-black/40 p-6 sm:p-8 text-center animate-in fade-in duration-200 transition-colors">
+      <div class="bg-white rounded-[24px] border border-[#e8e6dc] shadow-xl shadow-neutral-900/5 dark:shadow-black/50 p-6 sm:p-8 text-center animate-in fade-in duration-200 transition-colors">
         <div class="flex justify-center mb-5">
-          <div class="size-16 rounded-[20px] bg-[#fffbeb] dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/40 flex items-center justify-center text-[#f5b400] shadow-xs">
+          <div class="size-16 rounded-[20px] bg-[#fffbeb] border border-amber-200/80 flex items-center justify-center text-[#f5b400] shadow-xs">
             <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           </div>
         </div>
 
-        <h1 class="text-2xl font-extrabold text-[#141414] dark:text-[#f5f5f5] tracking-tight">Login Pemilik Kartu</h1>
-        <p class="text-xs text-[#5f5f5a] dark:text-[#a3a3a3] mt-1.5 mb-6">Masukkan ID Kartu NFC dan PIN yang Anda buat saat aktivasi.</p>
+        <h1 class="text-2xl font-extrabold text-[#141414] tracking-tight">Login Pemilik Kartu</h1>
+        <p class="text-xs text-[#5f5f5a] mt-1.5 mb-6">Masukkan ID Kartu NFC dan PIN yang Anda buat saat aktivasi.</p>
 
         <!-- Alert Error -->
-        <div id="loginAlert" class="hidden mb-5 p-3 rounded-[14px] border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 text-xs font-medium text-left"></div>
+        <div id="loginAlert" class="hidden mb-5 p-3 rounded-[14px] border border-rose-200 bg-rose-50 text-rose-800 text-xs font-medium text-left"></div>
 
         <form id="formLogin" class="space-y-4 text-left">
           <div>
-            <label for="loginCardId" class="block text-xs font-bold text-[#2a2a28] dark:text-[#d4d4d4] mb-1.5 uppercase tracking-wider">ID Kartu</label>
-            <input type="text" id="loginCardId" placeholder="Contoh: NPT2746Z6K" required class="w-full uppercase font-mono tracking-wider font-bold px-4 py-3 bg-[#fafaf7] dark:bg-[#242424] border border-[#e8e6dc] dark:border-[#383838] rounded-[14px] text-sm text-[#141414] dark:text-[#f5f5f5] focus:outline-none focus:border-[#f5b400] focus:bg-white dark:focus:bg-[#202020] focus:ring-2 focus:ring-amber-500/20 transition-all">
+            <label for="loginCardId" class="block text-xs font-bold text-[#2a2a28] mb-1.5 uppercase tracking-wider">ID Kartu</label>
+            <input type="text" id="loginCardId" placeholder="Contoh: NPT2746Z6K" required class="w-full uppercase font-mono tracking-wider font-bold px-4 py-3 bg-[#fafaf7] border border-[#e8e6dc] rounded-[14px] text-sm text-[#141414] focus:outline-none focus:border-[#f5b400] focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all">
           </div>
 
           <div>
-            <label for="loginPin" class="block text-xs font-bold text-[#2a2a28] dark:text-[#d4d4d4] mb-1.5 uppercase tracking-wider">PIN Pengaman</label>
+            <label for="loginPin" class="block text-xs font-bold text-[#2a2a28] mb-1.5 uppercase tracking-wider">PIN Pengaman</label>
             <div class="relative">
-              <input type="password" id="loginPin" placeholder="4 angka PIN" maxlength="6" inputmode="numeric" required class="w-full tracking-widest font-mono font-bold px-4 py-3 bg-[#fafaf7] dark:bg-[#242424] border border-[#e8e6dc] dark:border-[#383838] rounded-[14px] text-sm text-[#141414] dark:text-[#f5f5f5] focus:outline-none focus:border-[#f5b400] focus:bg-white dark:focus:bg-[#202020] focus:ring-2 focus:ring-amber-500/20 transition-all">
-              <button type="button" id="toggleLoginPinBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#5f5f5a] dark:hover:text-neutral-200 p-1 cursor-pointer">
+              <input type="password" id="loginPin" placeholder="4 angka PIN" maxlength="6" inputmode="numeric" required class="w-full tracking-widest font-mono font-bold px-4 py-3 bg-[#fafaf7] border border-[#e8e6dc] rounded-[14px] text-sm text-[#141414] focus:outline-none focus:border-[#f5b400] focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all">
+              <button type="button" id="toggleLoginPinBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#5f5f5a] p-1 cursor-pointer">
                 <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
@@ -171,8 +171,8 @@
           </button>
         </form>
 
-        <div class="mt-6 pt-5 border-t border-[#e8e6dc] dark:border-[#2e2e2e] text-center">
-          <p class="text-xs text-[#5f5f5a] dark:text-[#a3a3a3]">Kartu belum aktif? Tempelkan HP ke kartu fisik untuk aktivasi perdana.</p>
+        <div class="mt-6 pt-5 border-t border-[#e8e6dc] text-center">
+          <p class="text-xs text-[#5f5f5a]">Kartu belum aktif? Tempelkan HP ke kartu fisik untuk aktivasi perdana.</p>
         </div>
       </div>
     </section>

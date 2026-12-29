@@ -324,6 +324,207 @@ function updateLangDropdownUI() {
   document.querySelectorAll(".select-lang-dropdown").forEach(sel => {
     sel.value = lang;
   });
+  document.querySelectorAll(".uk-lang-label").forEach(el => {
+    el.textContent = lang === "id" ? "Indonesia" : "English";
+  });
+  document.querySelectorAll(".uk-lang-code").forEach(el => {
+    el.textContent = lang.toUpperCase();
+  });
+  document.querySelectorAll(".uk-lang-option").forEach(opt => {
+    const isActive = opt.dataset.lang === lang;
+    opt.classList.toggle("uk-lang-active", isActive);
+    const check = opt.querySelector(".uk-lang-check");
+    if (check) check.style.opacity = isActive ? "1" : "0";
+  });
+}
+
+function initCustomLangDropdowns() {
+  if (document.getElementById("uk-lang-dropdown-styles")) return;
+
+  const style = document.createElement("style");
+  style.id = "uk-lang-dropdown-styles";
+  style.textContent = `
+    .uk-lang-wrap {
+      position: relative;
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .uk-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid #e8e6dc;
+      background: #ffffff;
+      color: #141414;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .uk-lang-btn:hover {
+      background: #fafaf7;
+      border-color: #d6d3c7;
+    }
+    .uk-lang-wrap.open .uk-lang-btn {
+      border-color: #f5b400;
+      box-shadow: 0 0 0 3px rgba(245, 180, 0, 0.15);
+    }
+    .uk-lang-chevron {
+      width: 14px;
+      height: 14px;
+      color: #5f5f5a;
+      transition: transform 0.2s ease;
+    }
+    .uk-lang-wrap.open .uk-lang-chevron {
+      transform: rotate(180deg);
+    }
+    .uk-lang-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 158px;
+      background: #ffffff;
+      border: 1px solid #e8e6dc;
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow: 0 12px 28px -6px rgba(20, 20, 20, 0.14), 0 0 1px rgba(20, 20, 20, 0.08);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px) scale(0.98);
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .uk-lang-wrap.open .uk-lang-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    .uk-lang-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2a2a28;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .uk-lang-option:hover {
+      background: #fafaf7;
+      color: #141414;
+    }
+    .uk-lang-option.uk-lang-active {
+      background: #fffbeb;
+      color: #a16d00;
+      font-weight: 700;
+    }
+    .uk-lang-check {
+      color: #f5b400;
+      font-weight: 800;
+      font-size: 13px;
+      transition: opacity 0.15s ease;
+    }
+    .dark .uk-lang-btn {
+      background: #1e1e1e;
+      border-color: #2e2e2e;
+      color: #f5f5f5;
+    }
+    .dark .uk-lang-btn:hover {
+      background: #262626;
+      border-color: #3a3a3a;
+    }
+    .dark .uk-lang-chevron {
+      color: #a3a3a3;
+    }
+    .dark .uk-lang-menu {
+      background: #1e1e1e;
+      border-color: #2e2e2e;
+      box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.55);
+    }
+    .dark .uk-lang-option {
+      color: #e5e5e5;
+    }
+    .dark .uk-lang-option:hover {
+      background: #2a2a2a;
+      color: #ffffff;
+    }
+    .dark .uk-lang-option.uk-lang-active {
+      background: rgba(245, 180, 0, 0.15);
+      color: #f5b400;
+    }
+  `;
+  document.head.appendChild(style);
+
+  document.querySelectorAll("select.select-lang-dropdown").forEach(sel => {
+    const parent = sel.parentElement;
+    if (!parent || parent.dataset.ukCustomInit) return;
+    parent.dataset.ukCustomInit = "1";
+
+    const wrap = document.createElement("div");
+    wrap.className = "uk-lang-wrap";
+    wrap.innerHTML = `
+      <button type="button" class="uk-lang-btn" aria-haspopup="listbox" aria-expanded="false">
+        <svg style="width:14px;height:14px;color:#f5b400;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="uk-lang-label">Indonesia</span>
+        <svg class="uk-lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="uk-lang-menu" role="listbox">
+        <button type="button" class="uk-lang-option" data-lang="id">
+          <span>🇮🇩 Indonesia</span>
+          <span class="uk-lang-check">✓</span>
+        </button>
+        <button type="button" class="uk-lang-option" data-lang="en">
+          <span>🇺🇸 English</span>
+          <span class="uk-lang-check">✓</span>
+        </button>
+      </div>
+    `;
+
+    const btn = wrap.querySelector(".uk-lang-btn");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = wrap.classList.contains("open");
+      document.querySelectorAll(".uk-lang-wrap.open").forEach(w => {
+        w.classList.remove("open");
+        w.querySelector(".uk-lang-btn")?.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        wrap.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    wrap.querySelectorAll(".uk-lang-option").forEach(opt => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLang(opt.dataset.lang);
+        wrap.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    parent.replaceWith(wrap);
+  });
+
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".uk-lang-wrap.open").forEach(w => {
+      w.classList.remove("open");
+      w.querySelector(".uk-lang-btn")?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  updateLangDropdownUI();
 }
 
 // MutationObserver agar elemen yang di-render secara dinamis oleh JavaScript otomatis ter-translate!
@@ -343,6 +544,7 @@ if (typeof window !== "undefined") {
   window.t = t;
 
   document.addEventListener("DOMContentLoaded", () => {
+    initCustomLangDropdowns();
     updateLangDropdownUI();
     applyTranslations();
 

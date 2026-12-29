@@ -26,11 +26,11 @@
       "destination": "/panel.html"
     },
     {
-      "source": "/pembeli",
+      "source": "/pembeliankartu",
       "destination": "/pembeli.html"
     },
     {
-      "source": "/reseller",
+      "source": "/joinreseller",
       "destination": "/reseller.html"
     },
     {
